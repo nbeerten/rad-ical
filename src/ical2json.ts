@@ -96,6 +96,39 @@ function convert(source: string): IcalObject {
     return output;
 }
 
+const encoder = new TextEncoder();
+
+function foldLine(line: string): string[] {
+    const result: string[] = [];
+    let currentLine = "";
+    let currentByteLen = 0;
+
+    for (const char of line) {
+        const charBytes = encoder.encode(char).length;
+        const maxBytes = result.length === 0 ? 75 : 74;
+
+        if (currentByteLen + charBytes > maxBytes) {
+            if (currentByteLen === 0) {
+                currentLine += char;
+                currentByteLen += charBytes;
+            } else {
+                result.push(currentLine);
+                currentLine = char;
+                currentByteLen = charBytes;
+            }
+        } else {
+            currentLine += char;
+            currentByteLen += charBytes;
+        }
+    }
+
+    if (currentLine) {
+        result.push(currentLine);
+    }
+
+    return result;
+}
+
 /**
  * Take JSON, revert back to ical
  */
@@ -117,17 +150,19 @@ function revert(object: IcalObject): string {
                 }
             }
         } else {
-            let fullLine = `${key}:${value}`;
-            do {
-                // According to ical spec, lines of text should be no longer
-                // than 75 octets
-                lines.push(fullLine.substring(0, 75));
-                fullLine = SPACE + fullLine.substring(75);
-            } while (fullLine.length > 1);
+            const fullLine = `${key}:${value}`;
+            const folded = foldLine(fullLine);
+            for (let i = 0; i < folded.length; i++) {
+                if (i === 0) {
+                    lines.push(folded[i]);
+                } else {
+                    lines.push(SPACE + folded[i]);
+                }
+            }
         }
     }
 
-    return lines.join("\n");
+    return lines.join("\r\n");
 }
 
 export { revert, convert };

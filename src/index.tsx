@@ -185,7 +185,9 @@ app.on("GET", ["/", "/json", "/text", "/ical"], async (c) => {
     const reverted = revert(transformedCal);
 
     if (expects === "text/calendar" || expects === "text/plain") {
-        if (expects === "text/plain") headers.set("Content-Type", "text/plain");
+        if (expects === "text/plain")
+            headers.set("Content-Type", "text/plain; charset=utf-8");
+        else headers.set("Content-Type", "text/calendar; charset=utf-8");
         return new Response(reverted, { headers });
     }
 
