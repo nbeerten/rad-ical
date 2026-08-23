@@ -181,6 +181,11 @@ describe("transformCalendar", () => {
 		expect(event.COLOR).toBe("lightgray");
 	});
 
+	it("sets valid REFRESH-INTERVAL duration", async () => {
+		const result = await transformCalendar(mockCalendar, mockColors, [], "testUser123", "https://ru-rooster.nilsbeerten.nl");
+		expect(result.VCALENDAR[0]["REFRESH-INTERVAL"]).toBe("PT5M");
+	});
+
 	it("modifies the summary to match abbreviations and locations", async () => {
 		const result = await transformCalendar(mockCalendar, mockColors, [], "testUser123", "https://ru-rooster.nilsbeerten.nl");
 		const event = result.VCALENDAR[0].VEVENT[0];

@@ -211,7 +211,7 @@ export function transformCalendar(
         : calName;
     clone.VCALENDAR[0]["X-WR-CALDESC"] =
         `${clone.VCALENDAR[0]["X-WR-CALDESC"]} | Getransformeerd met rad-ical.nilsbeerten.nl`;
-    clone.VCALENDAR[0]["REFRESH-INTERVAL"] = "VALUE=DURATION:PT5M";
+    clone.VCALENDAR[0]["REFRESH-INTERVAL"] = "PT5M";
 
     const events = clone.VCALENDAR[0].VEVENT;
 
