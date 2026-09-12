@@ -1,116 +1,572 @@
-body {
-    font-family:
-        "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
-        Helvetica, Arial, sans-serif;
-    background-color: #f3f4f6;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    height: 100vh;
-    margin: 0;
+:root {
+    color-scheme: light;
+
+    /* ==========================================================================
+       Material You 3 Expressive Design Tokens
+       Generated from Source Seed Color: #e3000b (Radboud Red)
+       ========================================================================== */
+
+    /* Light Theme Palette */
+    --md-sys-color-primary: #c00007;
+    --md-sys-color-on-primary: #ffffff;
+    --md-sys-color-primary-container: #ffdad5;
+    --md-sys-color-on-primary-container: #410001;
+
+    --md-sys-color-secondary: #775652;
+    --md-sys-color-on-secondary: #ffffff;
+    --md-sys-color-secondary-container: #ffdad5;
+    --md-sys-color-on-secondary-container: #2c1512;
+
+    --md-sys-color-tertiary: #705c2e;
+    --md-sys-color-on-tertiary: #ffffff;
+    --md-sys-color-tertiary-container: #fcdfa6;
+    --md-sys-color-on-tertiary-container: #251a00;
+
+    --md-sys-color-error: #ba1a1a;
+    --md-sys-color-on-error: #ffffff;
+    --md-sys-color-error-container: #ffdad6;
+    --md-sys-color-on-error-container: #410002;
+
+    --md-sys-color-success: #146c36;
+    --md-sys-color-on-success: #ffffff;
+    --md-sys-color-success-container: #a3f5b0;
+    --md-sys-color-on-success-container: #00210b;
+
+    /* Light Surface Elevation Hierarchy */
+    --md-sys-color-surface: #fff8f7;
+    --md-sys-color-surface-dim: #e8d6d3;
+    --md-sys-color-surface-bright: #fff8f7;
+    --md-sys-color-surface-container-lowest: #ffffff;
+    --md-sys-color-surface-container-low: #fff0ee;
+    --md-sys-color-surface-container: #fceae7;
+    --md-sys-color-surface-container-high: #f7e4e1;
+    --md-sys-color-surface-container-highest: #f1dedc;
+
+    --md-sys-color-on-surface: #231918;
+    --md-sys-color-on-surface-variant: #534341;
+    --md-sys-color-outline: #857370;
+    --md-sys-color-outline-variant: #d8c2be;
+
+    /* Shape Tokens */
+    --md-shape-corner-extra-small: 4px;
+    --md-shape-corner-small: 8px;
+    --md-shape-corner-medium: 12px;
+    --md-shape-corner-large: 16px;
+    --md-shape-corner-extra-large: 28px;
+    --md-shape-corner-full: 9999px;
+
+    /* Elevation Shadows (M3 Official) */
+    --md-sys-elevation-0: none;
+    --md-sys-elevation-1:
+        0px 1px 3px 1px rgba(0, 0, 0, 0.15), 0px 1px 2px 0px rgba(0, 0, 0, 0.3);
+    --md-sys-elevation-2:
+        0px 2px 6px 2px rgba(0, 0, 0, 0.15), 0px 1px 2px 0px rgba(0, 0, 0, 0.3);
+    --md-sys-elevation-3:
+        0px 4px 8px 3px rgba(0, 0, 0, 0.15), 0px 1px 3px 0px rgba(0, 0, 0, 0.3);
+
+    /* Motion */
+    --md-sys-motion-easing-emphasized: cubic-bezier(0.2, 0, 0, 1);
+    --md-sys-motion-duration-short: 150ms;
+    --md-sys-motion-duration-medium: 250ms;
 }
 
-.prompt-card {
-    background: white;
-    padding: 2rem;
-    border-radius: 0.5rem;
-    box-shadow:
-        0 4px 6px -1px rgba(0, 0, 0, 0.1),
-        0 2px 4px -1px rgba(0, 0, 0, 0.06);
-    max-width: 400px;
-    width: 90%;
+@media (prefers-color-scheme: dark) {
+    :root {
+        color-scheme: dark;
+
+        /* Dark Theme Palette */
+        --md-sys-color-primary: #ffb4a9;
+        --md-sys-color-on-primary: #690002;
+        --md-sys-color-primary-container: #930004;
+        --md-sys-color-on-primary-container: #ffdad5;
+
+        --md-sys-color-secondary: #e7bdb7;
+        --md-sys-color-on-secondary: #442926;
+        --md-sys-color-secondary-container: #5d3f3b;
+        --md-sys-color-on-secondary-container: #ffdad5;
+
+        --md-sys-color-tertiary: #dfc38c;
+        --md-sys-color-on-tertiary: #3e2e04;
+        --md-sys-color-tertiary-container: #574419;
+        --md-sys-color-on-tertiary-container: #fcdfa6;
+
+        --md-sys-color-error: #ffb4ab;
+        --md-sys-color-on-error: #690005;
+        --md-sys-color-error-container: #93000a;
+        --md-sys-color-on-error-container: #ffdad6;
+
+        --md-sys-color-success: #85d79e;
+        --md-sys-color-on-success: #00391d;
+        --md-sys-color-success-container: #00522c;
+        --md-sys-color-on-success-container: #a5f3bc;
+
+        /* Dark Surface Elevation Hierarchy - Elevated layers are progressively lighter */
+        --md-sys-color-surface: #1a1110;
+        --md-sys-color-surface-dim: #1a1110;
+        --md-sys-color-surface-bright: #423735;
+        --md-sys-color-surface-container-lowest: #140c0b;
+        --md-sys-color-surface-container-low: #231918;
+        --md-sys-color-surface-container: #271d1c;
+        --md-sys-color-surface-container-high: #322826;
+        --md-sys-color-surface-container-highest: #3d3231;
+
+        --md-sys-color-on-surface: #f1dedc;
+        --md-sys-color-on-surface-variant: #d8c2be;
+        --md-sys-color-outline: #a08c89;
+        --md-sys-color-outline-variant: #534341;
+
+        --md-sys-elevation-1:
+            0px 1px 3px 1px rgba(0, 0, 0, 0.45),
+            0px 1px 2px 0px rgba(0, 0, 0, 0.3);
+        --md-sys-elevation-2:
+            0px 2px 6px 2px rgba(0, 0, 0, 0.45),
+            0px 1px 2px 0px rgba(0, 0, 0, 0.3);
+        --md-sys-elevation-3:
+            0px 4px 12px 4px rgba(0, 0, 0, 0.55),
+            0px 1px 3px 0px rgba(0, 0, 0, 0.3);
+    }
 }
 
-.prompt-header {
-    display: flex;
-    justify-content: space-between;
-    gap: 2rem;
-}
-
-.prompt-title {
-    margin-top: 0;
-    font-size: 2rem;
-    margin-bottom: 0.25rem;
-    color: #111827;
-}
-
-.prompt-title.is-success {
-    color: #10b981;
-}
-
-.prompt-title.is-info {
-    color: #3b82f6;
-}
-
-.event-subtitle {
-    color: #6b7280;
-    font-size: 1rem;
-    font-style: italic;
-    margin-top: 0;
-    margin-bottom: 1.5rem;
-    line-height: 1.3;
-}
-
-.event-description {
-    color: #4b5563;
-    line-height: 1.5;
-    margin-bottom: 1.5rem;
-}
-
-.result-description {
-    color: #4b5563;
-    line-height: 1.5;
-    margin-bottom: 0;
-}
-
-.status-icon {
-    margin-bottom: 1rem;
-    height: 6rem;
-    width: 6rem;
-}
-
-.status-icon.is-success {
-    color: #10b981;
-}
-
-.status-icon.is-info {
-    color: #3b82f6;
-}
-
-.action-button {
-    background-color: #e3000b;
-    color: white;
-    border: none;
-    padding: 0.75rem 1.5rem;
-    font-size: 1rem;
-    font-weight: 500;
-    border-radius: 0.375rem;
-    cursor: pointer;
-    transition: background-color 0.2s;
-    width: 100%;
+*,
+*::before,
+*::after {
     box-sizing: border-box;
 }
 
+body {
+    font-family:
+        "Google Sans Flex", "Google Sans", "Roboto", -apple-system,
+        BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+    background-color: var(--md-sys-color-surface);
+    color: var(--md-sys-color-on-surface);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100dvh;
+    margin: 0;
+    padding: 1rem;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+.material-symbols-rounded {
+    font-family: "Material Symbols Rounded", sans-serif;
+    font-weight: normal;
+    font-style: normal;
+    font-size: 24px;
+    line-height: 1;
+    letter-spacing: normal;
+    text-transform: none;
+    display: inline-block;
+    white-space: nowrap;
+    word-wrap: normal;
+    direction: ltr;
+    -webkit-font-feature-settings: "liga";
+    -webkit-font-smoothing: antialiased;
+    font-variation-settings:
+        "FILL" 0,
+        "wght" 400,
+        "GRAD" 0,
+        "opsz" 24;
+}
+
+.material-symbols-rounded.fill {
+    font-variation-settings:
+        "FILL" 1,
+        "wght" 400,
+        "GRAD" 0,
+        "opsz" 24;
+}
+
+.main-wrapper {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+/* ==========================================================================
+   Material 3 Expressive Dialog Component
+   ========================================================================== */
+.prompt-card {
+    background-color: var(--md-sys-color-surface-container-high);
+    border-radius: var(--md-shape-corner-extra-large);
+    box-shadow: var(--md-sys-elevation-3);
+    max-width: 412px;
+    width: 100%;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    position: relative;
+    box-sizing: border-box;
+}
+
+/* Dialog Header (Left-aligned Material 3 style) */
+.dialog-header {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+    gap: 16px;
+    width: 100%;
+}
+
+.hero-icon-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    align-self: flex-start;
+    transition: transform var(--md-sys-motion-duration-medium)
+        var(--md-sys-motion-easing-emphasized);
+}
+
+.hero-icon-container .material-symbols-rounded {
+    font-size: 24px;
+}
+
+.hero-icon-container.is-cancel,
+.hero-icon-container.is-destructive {
+    background-color: var(--md-sys-color-primary-container);
+    color: var(--md-sys-color-on-primary-container);
+}
+
+.hero-icon-container.is-restore,
+.hero-icon-container.is-success {
+    background-color: var(--md-sys-color-success-container);
+    color: var(--md-sys-color-on-success-container);
+}
+
+button,
+input,
+optgroup,
+select,
+textarea {
+    font-family: inherit;
+}
+
+.dialog-title-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    text-align: left;
+    width: 100%;
+}
+
+.prompt-title {
+    margin: 0;
+    font-family: "Google Sans Flex", "Google Sans", sans-serif;
+    font-size: 1.5rem;
+    font-weight: 500;
+    font-variation-settings:
+        "ROND" 100,
+        "wght" 500;
+    line-height: 2rem;
+    letter-spacing: 0;
+    color: var(--md-sys-color-on-surface);
+    text-align: left;
+}
+
+.prompt-title.is-success,
+.prompt-title.is-info {
+    color: var(--md-sys-color-on-surface);
+}
+
+.prompt-description,
+.event-description,
+.result-description {
+    margin: 0;
+    font-size: 0.875rem;
+    line-height: 1.35rem;
+    letter-spacing: 0.25px;
+    color: var(--md-sys-color-on-surface-variant);
+    text-align: left;
+    text-wrap: pretty;
+}
+
+/* ==========================================================================
+   Material 3 Event Card (Outlined Card)
+   ========================================================================== */
+.event-card {
+    background-color: var(--md-sys-color-surface-container-low);
+    border: 1px solid var(--md-sys-color-outline-variant);
+    border-radius: var(--md-shape-corner-large);
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    text-align: left;
+    box-sizing: border-box;
+}
+
+.event-title {
+    font-family: "Google Sans Flex", "Google Sans", sans-serif;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    font-variation-settings:
+        "ROND" 100,
+        "wght" 500;
+    line-height: 1.4rem;
+    letter-spacing: 0.15px;
+    color: var(--md-sys-color-on-surface);
+    word-break: break-word;
+}
+
+.event-meta-item,
+.event-datetime {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.8125rem;
+    line-height: 1.25rem;
+    letter-spacing: 0.15px;
+    color: var(--md-sys-color-on-surface-variant);
+}
+
+.event-meta-item .material-symbols-rounded,
+.event-datetime .material-symbols-rounded {
+    font-size: 18px;
+    color: var(--md-sys-color-on-surface-variant);
+    flex-shrink: 0;
+}
+
+/* ==========================================================================
+   Material 3 Buttons (State Layer & Typography)
+   ========================================================================== */
+.dialog-actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 8px;
+    width: 100%;
+}
+
+.dialog-actions form {
+    margin: 0;
+    display: flex;
+    gap: 8px;
+    width: 100%;
+    justify-content: center;
+}
+
+.md-btn {
+    font-family: "Google Sans Flex", "Google Sans", sans-serif;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    gap: 8px;
+    height: 44px;
+    padding: 0 24px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    font-variation-settings:
+        "ROND" 100,
+        "wght" 500;
+    letter-spacing: 0.1px;
+    border-radius: var(--md-shape-corner-full);
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    box-sizing: border-box;
+    position: relative;
+    overflow: hidden;
+    white-space: nowrap;
+    transition:
+        box-shadow var(--md-sys-motion-duration-short)
+        var(--md-sys-motion-easing-emphasized),
+        filter var(--md-sys-motion-duration-short)
+        var(--md-sys-motion-easing-emphasized);
+}
+
+.md-btn .material-symbols-rounded {
+    font-size: 20px;
+    font-family: "Material Symbols Rounded", sans-serif;
+}
+
+.md-btn .btn-label,
+.action-button .btn-label {
+    font-family: "Google Sans Flex", "Google Sans", sans-serif;
+    font-weight: 500;
+    font-variation-settings:
+        "ROND" 100,
+        "wght" 500;
+    letter-spacing: 0.1px;
+}
+
+/* M3 State Layer Overlay */
+.md-btn::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-color: currentColor;
+    opacity: 0;
+    border-radius: inherit;
+    transition: opacity var(--md-sys-motion-duration-short)
+        var(--md-sys-motion-easing-emphasized);
+    pointer-events: none;
+}
+
+.md-btn:hover::before {
+    opacity: 0.08;
+}
+
+.md-btn:focus-visible::before {
+    opacity: 0.12;
+}
+
+.md-btn:active::before {
+    opacity: 0.16;
+}
+
+.md-btn:focus-visible {
+    outline: 2px solid var(--md-sys-color-primary);
+    outline-offset: 2px;
+}
+
+/* Filled Button (Primary) */
+.md-btn-filled {
+    background-color: var(--md-sys-color-primary);
+    color: var(--md-sys-color-on-primary);
+    box-shadow: none;
+}
+
+.md-btn-filled:hover {
+    box-shadow: var(--md-sys-elevation-1);
+}
+
+.md-btn-filled.is-restore {
+    background-color: var(--md-sys-color-success);
+    color: var(--md-sys-color-on-success);
+}
+
+/* Tonal Button */
+.md-btn-tonal {
+    background-color: var(--md-sys-color-secondary-container);
+    color: var(--md-sys-color-on-secondary-container);
+}
+
+.md-btn-tonal:hover {
+    box-shadow: var(--md-sys-elevation-1);
+}
+
+/* Text Button */
+.md-btn-text {
+    background-color: transparent;
+    color: var(--md-sys-color-primary);
+    padding: 0 16px;
+}
+
+/* Backwards compatibility classes for tests and forms */
+.action-button {
+    font-family: "Google Sans Flex", "Google Sans", sans-serif;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    gap: 8px;
+    height: 44px;
+    padding: 0 24px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    font-variation-settings:
+        "ROND" 100,
+        "wght" 500;
+    letter-spacing: 0.1px;
+    border-radius: var(--md-shape-corner-full);
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    box-sizing: border-box;
+    position: relative;
+    overflow: hidden;
+    white-space: nowrap;
+    background-color: var(--md-sys-color-primary);
+    color: var(--md-sys-color-on-primary);
+    box-shadow: none;
+    transition: box-shadow var(--md-sys-motion-duration-short)
+        var(--md-sys-motion-easing-emphasized);
+}
+
+.action-button .material-symbols-rounded {
+    font-size: 20px;
+    font-family: "Material Symbols Rounded", sans-serif;
+}
+
 .action-button:hover {
-    background-color: #b00008;
+    box-shadow: var(--md-sys-elevation-1);
+}
+
+.action-button::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-color: currentColor;
+    opacity: 0;
+    border-radius: inherit;
+    transition: opacity var(--md-sys-motion-duration-short)
+        var(--md-sys-motion-easing-emphasized);
+    pointer-events: none;
+}
+
+.action-button:hover::before {
+    opacity: 0.08;
+}
+
+.action-button:active::before {
+    opacity: 0.16;
 }
 
 .action-button.is-restore {
-    background-color: #10b981;
-}
-
-.action-button.is-restore:hover {
-    background-color: #059669;
+    background-color: var(--md-sys-color-success);
+    color: var(--md-sys-color-on-success);
 }
 
 .action-button.is-undo {
-    background-color: #6b7280;
-}
-
-.action-button.is-undo:hover {
-    background-color: #4b5563;
+    background-color: var(--md-sys-color-secondary-container);
+    color: var(--md-sys-color-on-secondary-container);
+    box-shadow: none;
 }
 
 .undo-form {
-    margin-top: 1.5rem;
+    margin: 0;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+/* Footer Attribution */
+.app-footer {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.75rem;
+    letter-spacing: 0.2px;
+    color: var(--md-sys-color-on-surface-variant);
+    opacity: 0.7;
+}
+
+/* Mobile responsive dialog */
+@media (max-width: 480px) {
+    .prompt-card {
+        padding: 24px;
+        border-radius: 28px;
+        gap: 16px;
+    }
+
+    .dialog-actions,
+    .dialog-actions form {
+        width: 100%;
+    }
+
+    .md-btn,
+    .action-button {
+        width: 100%;
+    }
 }
