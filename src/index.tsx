@@ -270,7 +270,9 @@ export function transformCalendar(
         const atIndex = event.UID.indexOf("@schedule.ru.nl");
         const eventId = atIndex !== -1 ? event.UID.substring(0, atIndex) : "";
 
-        const dateStr = parseEventDate(event);
+        const timeZone =
+            clone.VCALENDAR[0]["X-WR-TIMEZONE"] || "Europe/Amsterdam";
+        const dateStr = parseEventDate(event, timeZone);
 
         const encodedTitle = encodeURIComponent(event.SUMMARY);
         const encodedDate = encodeURIComponent(dateStr);
@@ -291,41 +293,93 @@ export function transformCalendar(
     return clone;
 }
 
-export function parseEventDate(event: Record<string, unknown>): string {
-    let dateStr = "";
+function parseICalDateTime(
+    key: string,
+    value: string,
+    timeZone: string,
+): { date: string; time?: string } | null {
+    if (value.length < 8) return null;
+
+    const year = value.substring(0, 4);
+    const month = value.substring(4, 6);
+    const day = value.substring(6, 8);
+    const timeMatch = value.match(/T(\d{2})(\d{2})(\d{2})?/);
+
+    const isUtc =
+        value.endsWith("Z") || /TZID=(?:Etc\/)?(?:UTC|GMT)(?:$|;)/i.test(key);
+
+    if (isUtc && timeMatch) {
+        const utcDate = new Date(
+            Date.UTC(
+                Number(year),
+                Number(month) - 1,
+                Number(day),
+                Number(timeMatch[1]),
+                Number(timeMatch[2]),
+                Number(timeMatch[3] ?? "0"),
+            ),
+        );
+
+        const parts = new Intl.DateTimeFormat("en-GB", {
+            timeZone,
+            year: "numeric",
+            month: "2-digit",
+            day: "2-digit",
+            hour: "2-digit",
+            minute: "2-digit",
+            hourCycle: "h23",
+        }).formatToParts(utcDate);
+
+        const getPart = (type: Intl.DateTimeFormatPartTypes) =>
+            parts.find((p) => p.type === type)?.value ?? "";
+
+        return {
+            date: `${getPart("day")}-${getPart("month")}-${getPart("year")}`,
+            time: `${getPart("hour")}:${getPart("minute")}`,
+        };
+    }
+
+    return {
+        date: `${day}-${month}-${year}`,
+        time: timeMatch ? `${timeMatch[1]}:${timeMatch[2]}` : undefined,
+    };
+}
+
+export function parseEventDate(
+    event: Record<string, unknown>,
+    timeZone = "Europe/Amsterdam",
+): string {
     const dtStartKey = Object.keys(event).find((k) => k.startsWith("DTSTART"));
     const dtEndKey = Object.keys(event).find((k) => k.startsWith("DTEND"));
 
-    if (dtStartKey) {
-        const startVal = Array.isArray(event[dtStartKey])
-            ? event[dtStartKey][0]
-            : event[dtStartKey];
-        const endVal = dtEndKey
-            ? Array.isArray(event[dtEndKey])
-                ? event[dtEndKey][0]
-                : event[dtEndKey]
-            : "";
+    if (!dtStartKey) return "";
 
-        if (typeof startVal === "string" && startVal.length >= 8) {
-            const year = startVal.substring(0, 4);
-            const month = startVal.substring(4, 6);
-            const day = startVal.substring(6, 8);
-            dateStr = `${day}-${month}-${year}`;
+    const startVal = Array.isArray(event[dtStartKey])
+        ? event[dtStartKey][0]
+        : event[dtStartKey];
+    const endVal = dtEndKey
+        ? Array.isArray(event[dtEndKey])
+            ? event[dtEndKey][0]
+            : event[dtEndKey]
+        : "";
 
-            const startTime = startVal.match(/T(\d{2})(\d{2})/);
-            if (startTime) {
-                dateStr += ` ${startTime[1]}:${startTime[2]}`;
+    if (typeof startVal !== "string") return "";
 
-                const endTime =
-                    typeof endVal === "string"
-                        ? endVal.match(/T(\d{2})(\d{2})/)
-                        : null;
-                if (endTime) {
-                    dateStr += ` - ${endTime[1]}:${endTime[2]}`;
-                }
+    const start = parseICalDateTime(dtStartKey, startVal, timeZone);
+    if (!start) return "";
+
+    let dateStr = start.date;
+    if (start.time) {
+        dateStr += ` ${start.time}`;
+
+        if (dtEndKey && typeof endVal === "string") {
+            const end = parseICalDateTime(dtEndKey, endVal, timeZone);
+            if (end?.time) {
+                dateStr += ` - ${end.time}`;
             }
         }
     }
+
     return dateStr;
 }
 

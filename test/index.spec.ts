@@ -224,6 +224,37 @@ describe("parseEventDate", () => {
 		};
 		expect(parseEventDate(event)).toBe("20-04-2024");
 	});
+
+	it("converts UTC (Z) timestamps in winter (CET, UTC+1)", () => {
+		const event = {
+			DTSTART: "20261130T093000Z",
+			DTEND: "20261130T111500Z",
+		};
+		expect(parseEventDate(event)).toBe("30-11-2026 10:30 - 12:15");
+	});
+
+	it("converts UTC (Z) timestamps in summer (CEST, UTC+2)", () => {
+		const event = {
+			DTSTART: "20260715T083000Z",
+			DTEND: "20260715T101500Z",
+		};
+		expect(parseEventDate(event)).toBe("15-07-2026 10:30 - 12:15");
+	});
+
+	it("converts TZID=UTC timestamps in winter to CET (+1)", () => {
+		const event = {
+			"DTSTART;TZID=UTC": "20261130T093000",
+			"DTEND;TZID=UTC": "20261130T111500",
+		};
+		expect(parseEventDate(event)).toBe("30-11-2026 10:30 - 12:15");
+	});
+
+	it("handles UTC midnight rollover into the next day in CET", () => {
+		const event = {
+			DTSTART: "20261130T233000Z",
+		};
+		expect(parseEventDate(event)).toBe("01-12-2026 00:30");
+	});
 });
 
 describe("formatDescription", () => {
